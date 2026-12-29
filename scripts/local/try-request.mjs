@@ -1,0 +1,46 @@
+import { chromium } from '@playwright/test';
+import { join } from 'node:path';
+import { signIn, picture } from './api.mjs';
+import { local } from './config.mjs';
+import { site, useSession } from '../../tests/session.ts';
+const browser = await chromium.launch({ channel: 'chrome' });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+await useSession(context, (await signIn('buyer2@example.test')).session, { locale: 'en' });
+const page = await context.newPage();
+page.setDefaultTimeout(8000);
+page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log('LOG', m.text().slice(0, 300)));
+page.on('pageerror', (e) => console.log('ERR', e.message));
+const shot = (n) => page.screenshot({ path: join(local, 'shots', `w-${n}.png`), fullPage: true });
+try {
+  await page.goto(`${site}/new-request?part=Alternator&group=electrical`);
+  await page.getByLabel('Spare part name').waitFor({ timeout: 30000 });
+  await shot(0);
+  await page.getByTestId('gallery').setInputFiles({ name: 'a.jpg', mimeType: 'image/jpeg', buffer: await picture('automotive') });
+  await page.getByRole('button', { name: 'Remove photo 1' }).waitFor();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.waitForTimeout(300); await shot('1err');
+  await page.getByLabel('Make', { exact: true }).click();
+  await page.waitForTimeout(600); await shot('sheet');
+  await page.getByPlaceholder('Search by name').fill('toy');
+  await page.getByRole('dialog').getByRole('button', { name: /^Toyota/ }).click();
+  await page.getByLabel('Model', { exact: true }).click();
+  await page.getByPlaceholder('Search by name').fill('coro');
+  await page.getByRole('dialog').getByRole('button', { name: /^Corolla/ }).first().click();
+  await page.waitForTimeout(500);
+  const year = page.getByLabel('Model year');
+  if ((await year.evaluate((e) => e.tagName)) === 'INPUT') await year.fill('2017');
+  else { await year.click(); await page.getByRole('dialog').getByRole('button', { name: '2017' }).click(); }
+  await shot(1);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('radio', { name: 'Delivery' }).click();
+  await page.getByLabel('Delivery city').selectOption({ index: 1 });
+  await page.getByLabel('Delivery area').selectOption({ index: 1 });
+  await page.waitForTimeout(900); await shot(2);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.waitForTimeout(300); await shot(3);
+  await page.getByRole('button', { name: 'Publish request' }).click();
+  await page.waitForURL(/market\/request\//);
+  console.log('published', new URL(page.url()).pathname);
+} catch (e) { console.log(e.message.slice(0, 600)); await shot('fail'); }
+await browser.close();

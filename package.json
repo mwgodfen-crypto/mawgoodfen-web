@@ -1,0 +1,52 @@
+{
+  "name": "mawgoodfen-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3300",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3300",
+    "check": "tsc --noEmit",
+    "test": "playwright test",
+    "local:db": "node scripts/local/db.mjs",
+    "local:api": "node scripts/local/server.mjs",
+    "local:seed": "node scripts/local/seed.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.37",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tanstack/react-query": "^5.109.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "motion": "^15.0.3",
+    "next": "^16.4.6",
+    "radix-ui": "^1.10.1",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
+    "react-hook-form": "^7.94.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "pg": "^8.23.1",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "ws": "^8.23.4"
+  }
+}

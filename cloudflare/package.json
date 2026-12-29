@@ -1,0 +1,26 @@
+{
+  "name": "mawgoodfen-app-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs release",
+    "build:local": "node build.mjs local",
+    "start": "node serve.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "esbuild": "0.27.4",
+    "miniflare": "5.20261210.1",
+    "vinext": "1.4.9",
+    "vite": "8.4.4",
+    "wrangler": "4.171.0"
+  }
+}

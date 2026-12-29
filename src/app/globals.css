@@ -1,0 +1,355 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@font-face{font-family:'Inter';src:url('/fonts/Inter-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('/fonts/IBMPlexSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('/fonts/IBMPlexSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('/fonts/IBMPlexSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('/fonts/IBMPlexSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Fen Icons';src:url('/fonts/cupertino.woff2') format('woff2');font-display:block}
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant calm (&:where(.calm, .calm *));
+
+:root{
+  color-scheme:light;
+  --midnight:#0A0B1A;--navy:#221C5E;--navy-deep:#141336;--on-navy:#F4F3FF;--on-navy-muted:#B4B1D4;
+  --canvas:#F5F3EF;--surface:#FFFEFC;--sunken:#F0EDE8;--raised:#ECE7E0;--line:#E4DED6;--line-strong:#CDC5BB;--control-line:#79736C;
+  --text:#191C25;--muted:#5D5D68;
+  --success:#07785A;--success-bg:#E2F8F0;--warning:#B45309;--warning-bg:#FEF5E1;--info:#1F63D6;--info-bg:#E8F0FE;--danger:#C92435;--danger-bg:#FDECEE;--neutral:#4A4862;
+  --error:#D12A2F;--shadow:26 23 69;--glass:rgb(255 254 252 / .93);--rim:rgb(255 255 255 / .65);
+  --on-primary:#fff;--gap:16px;--card-pad:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.55,.5,1);
+  --r-control:14px;--r-card:20px;--r-hero:26px;--soft:0 8px 20px -7px rgb(var(--shadow) / .06),0 2px 4px rgb(var(--shadow) / .035);
+}
+.dark{
+  color-scheme:dark;
+  --canvas:#10131B;--surface:#1A1F2A;--sunken:#141925;--raised:#252B38;--line:#323847;--line-strong:#454E61;--control-line:#788297;
+  --text:#F4F2F0;--muted:#B1B6C5;
+  --success:#5EE6B5;--success-bg:#0E2A22;--warning:#FCD34D;--warning-bg:#2C2414;--info:#93B8FF;--info-bg:#14213A;--danger:#FF8F8F;--danger-bg:#341420;--neutral:#B1B6C5;
+  --error:#FF8A80;--shadow:0 0 0;--glass:rgb(26 31 42 / .88);--rim:rgb(255 255 255 / .12);
+}
+/* Wide screens show far more at once than a phone, so everything there is quieter: lighter ground, thin lines in place
+   of shadows, tighter corners and one icon colour. */
+@media (min-width:64rem){
+  :root{--r-control:12px;--r-card:20px;--r-hero:28px;--card-pad:24px;--soft:0 0 0 1px rgb(14 18 34 / .05),0 1px 2px rgb(14 18 34 / .04),0 16px 32px -20px rgb(14 18 34 / .16);--card-edge:transparent}
+  :root:not(.dark){--canvas:#F4F4F6;--surface:#fff;--sunken:#F1F1F4;--raised:#E9E9EE;--line:#E7E7EC;--line-strong:#D4D4DC;--text:#0F1220;--muted:#5A5E6E}
+  .dark{--canvas:#0C0E15;--surface:#151924;--sunken:#1B202D;--soft:0 0 0 1px rgb(255 255 255 / .06),0 16px 32px -20px rgb(0 0 0 / .6)}
+}
+:root.contrast{--card-edge:var(--control-line);--line:var(--control-line);--line-strong:var(--control-line);--muted:var(--text);--glass:var(--surface);--rim:var(--control-line)}
+:root.compact{--gap:12px;--card-pad:12px}
+.calm{--glass:var(--surface)}
+[data-accent="indigo"]{--primary:#4A3AF0;--on-primary:#fff;--accent-deep:#2E2399;--accent-soft:#EEECFF;--accent-fill:#5B4CFF}
+.dark[data-accent="indigo"]{--primary:#9D90FF;--on-primary:#120C40;--accent-deep:#9D90FF;--accent-soft:color-mix(in srgb,#5B4CFF 24%,#1A1F2A);--accent-fill:#5B4CFF}
+[data-accent="ocean"]{--primary:#2A6BE6;--on-primary:#fff;--accent-deep:#1D4FB8;--accent-soft:#EAF1FF;--accent-fill:#2A6BE6}
+.dark[data-accent="ocean"]{--primary:#7FB0FF;--on-primary:#04142E;--accent-deep:#7FB0FF;--accent-soft:color-mix(in srgb,#3478F6 24%,#1A1F2A);--accent-fill:#2A6BE6}
+[data-accent="violet"]{--primary:#6331CE;--on-primary:#fff;--accent-deep:#4C1D95;--accent-soft:#EDE6FD;--accent-fill:#6331CE}
+.dark[data-accent="violet"]{--primary:#CEB9FF;--on-primary:#2A0E5C;--accent-deep:#CEB9FF;--accent-soft:color-mix(in srgb,#7441DD 24%,#1A1F2A);--accent-fill:#7441DD}
+[data-accent="emerald"]{--primary:#047857;--on-primary:#fff;--accent-deep:#064E3B;--accent-soft:#E2F7EE;--accent-fill:#047857}
+.dark[data-accent="emerald"]{--primary:#7EE0B8;--on-primary:#003824;--accent-deep:#7EE0B8;--accent-soft:color-mix(in srgb,#047857 24%,#1A1F2A);--accent-fill:#047857}
+[data-accent="sunset"]{--primary:#C2410C;--on-primary:#fff;--accent-deep:#7C2D12;--accent-soft:#FFEEE2;--accent-fill:#C2410C}
+.dark[data-accent="sunset"]{--primary:#FFB68F;--on-primary:#552000;--accent-deep:#FFB68F;--accent-soft:color-mix(in srgb,#C2410C 24%,#1A1F2A);--accent-fill:#C2410C}
+/* In Arabic the scrollbar stands beside that dark menu. */
+@media (min-width:64rem){html[dir='rtl']:has(aside.night){background:#0A0D18;scrollbar-color:rgb(255 255 255/.28) #0A0D18!important}}
+/* The menu beside every page and the picture above it are dark in both themes, like the photographs they stand with. */
+.dark .shot-edge{box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+@media (min-width:64rem){.dark .night-wide{box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}}
+.night{--canvas:#0A0D18;--surface:#0A0D18;--sunken:rgb(255 255 255/.07);--raised:rgb(255 255 255/.12);--line:rgb(255 255 255/.09);--line-strong:rgb(255 255 255/.22);--text:#F2F3FA;--muted:#A3AABF;--primary:#fff;--accent-soft:rgb(255 255 255/.12);--success:#5EE6B5;color:var(--text)}
+@media (min-width:64rem){.night-wide{--sunken:rgb(255 255 255/.1);--surface:rgb(255 255 255/.1);--line:rgb(255 255 255/.12);--line-strong:rgb(255 255 255/.26);--text:#F4F3FF;--muted:#B9C0D4;--primary:#fff;--accent-soft:rgb(255 255 255/.14);color:var(--text)}}
+
+@theme inline{
+  --color-canvas:var(--canvas);--color-surface:var(--surface);--color-sunken:var(--sunken);--color-raised:var(--raised);
+  --color-line:var(--line);--color-line-strong:var(--line-strong);--color-control-line:var(--control-line);
+  --color-text:var(--text);--color-muted:var(--muted);
+  --color-primary:var(--primary);--color-on-primary:var(--on-primary);--color-accent-deep:var(--accent-deep);--color-accent-soft:var(--accent-soft);--color-accent-fill:var(--accent-fill);
+  --color-success:var(--success);--color-success-bg:var(--success-bg);--color-warning:var(--warning);--color-warning-bg:var(--warning-bg);
+  --color-info:var(--info);--color-info-bg:var(--info-bg);--color-danger:var(--danger);--color-danger-bg:var(--danger-bg);--color-neutral:var(--neutral);--color-error:var(--error);
+  --color-navy:var(--navy);--color-navy-deep:var(--navy-deep);--color-midnight:var(--midnight);--color-on-navy:var(--on-navy);--color-on-navy-muted:var(--on-navy-muted);
+  --color-mint:#3DDBA8;--color-sky:#B3A9FF;--color-glow:#7C6CFF;--color-amber:#FBBF24;--color-whatsapp:#0F7A3D;
+  --radius-small:10px;--radius-control:var(--r-control);--radius-card:var(--r-card);--radius-hero:var(--r-hero);--radius-sheet:28px;
+  --shadow-soft:var(--soft);
+  --shadow-raised:0 18px 40px -6px rgb(var(--shadow) / .12);
+  --shadow-floating:0 12px 30px rgb(var(--shadow) / .10),0 2px 6px rgb(var(--shadow) / .05);
+  --font-sans:var(--font-app);
+}
+
+@layer base{
+  html{--font-app:'Inter','Plex Arabic',system-ui,sans-serif;font-size:calc(16px * var(--text-scale,1));-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+  html[lang='ar']{--font-app:'Plex Arabic','Inter',system-ui,sans-serif}
+  html{scrollbar-color:var(--line-strong) transparent}
+  .grid>*{min-width:0}
+  body{background:var(--canvas);color:var(--text);font-family:var(--font-app);line-height:1.45;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+  html[lang='ar'] body{line-height:1.6}
+  h1,h2,h3{line-height:1.18;font-weight:700;text-wrap:balance}
+  html[lang='ar'] :is(h1,h2,h3){line-height:1.4}
+  html[lang='en'] :is(h1,h2){letter-spacing:-.45px}
+  button,[role='button'],a,summary,label:has(input){cursor:pointer}
+  button:disabled{cursor:not-allowed}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  ::selection{background:var(--accent-soft)}
+  input[type='number']{appearance:textfield}
+  input[type='number']::-webkit-inner-spin-button{appearance:none}
+  p,li,dd,h1,h2,h3{overflow-wrap:anywhere}
+}
+
+@utility glass{
+  background:var(--glass);backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--rim);
+}
+@utility no-bar{scrollbar-width:none;&::-webkit-scrollbar{display:none}}
+@utility ltr-text{direction:ltr;unicode-bidi:isolate}
+
+.calm .glass{backdrop-filter:none}
+/* Pressing. Everything that can be pressed gives under the finger at once and springs back; colours follow softly.
+   "--press" is how far it goes: small round buttons more, wide rows and cards less. */
+.press{transition:color .18s,background-color .18s,border-color .18s,opacity .18s,box-shadow .28s var(--ease),translate .28s var(--ease),scale .42s var(--spring)}
+.press:active:not(:disabled,[aria-disabled=true],:has(:is(a,button):active)){scale:var(--press,.97);transition-duration:.18s,.18s,.18s,.18s,.1s,.1s,.08s}
+/* Filled buttons: a lit upper edge, and a glow of their own colour when pointed at.
+   "--tint" is set where a button has a colour of its own (WhatsApp). */
+.btn-fill{background-color:var(--tint,var(--accent-fill));box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 2px color-mix(in srgb,var(--tint,var(--accent-fill)) 35%,transparent)}
+.btn-soft{background-color:var(--tint)}
+.btn-wait{-webkit-text-fill-color:transparent}
+@media (hover:hover){
+  :is(.btn-fill,.btn-lift):hover:not(:disabled,[aria-disabled=true],:active){translate:0 -1px}
+  .btn-fill:hover:not(:disabled,[aria-disabled=true]){background-color:color-mix(in srgb,var(--tint,var(--accent-fill)) 92%,#000);box-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 10px 22px -8px color-mix(in srgb,var(--tint,var(--accent-fill)) 65%,transparent)}
+  .btn-soft:hover:not(:disabled,[aria-disabled=true]){background-color:color-mix(in srgb,var(--tint) 92%,currentColor)}
+}
+/* Cards that open something rise towards the pointer. The strip below keeps the pointer on the card while it is up. */
+.lift{position:relative;transition:border-color .2s,background-color .2s,box-shadow .32s var(--ease),translate .32s var(--ease),scale .42s var(--spring)}
+.lift:active:not(:has(button:active,.press:active)){scale:.99}
+@media (hover:hover){
+  .lift:hover{border-color:var(--line-strong);box-shadow:0 2px 4px rgb(var(--shadow)/.04),0 18px 34px -14px rgb(var(--shadow)/.2);translate:0 -3px}
+  .lift:hover::before{content:'';position:absolute;inset:100% 0 auto;height:5px}
+}
+/* The bar at the top is part of the page until something scrolls under it. */
+.bar{background-color:var(--canvas);border-bottom:1px solid transparent;backdrop-filter:blur(20px) saturate(1.4);transition:background-color .25s,border-color .25s,box-shadow .25s}
+.bar[data-raised]{background-color:var(--glass);border-color:var(--line);box-shadow:0 8px 22px -16px rgb(var(--shadow)/.28)}
+.calm .bar{backdrop-filter:none}
+.to-top{visibility:hidden;opacity:0;translate:0 14px;transition:color .18s,border-color .18s,opacity .22s,visibility .22s,translate .3s var(--ease),scale .42s var(--spring)}
+.to-top[data-shown]{visibility:visible;opacity:1;translate:none}
+/* The menu of phones: one dark shape with a dip for the round button. */
+.tabs{--bar:#0E1222;--bar-line:rgb(255 255 255/.07);--muted:#A3AABF}
+.dark .tabs{--bar:#1A2034;--bar-line:rgb(255 255 255/.1)}
+.tab-shape{filter:drop-shadow(0 10px 18px rgb(8 11 26/.28)) drop-shadow(0 1px 2px rgb(8 11 26/.2))}
+.tab-shape>span{background:var(--bar);border-color:var(--bar-line)}
+.new-part{background:linear-gradient(160deg,#7A70FF,#5347F5 62%);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 10px 20px -6px rgb(83 71 245/.6)}
+/* A lamp on the upper edge and the light that falls from it. */
+.beam{position:absolute;inset:0 0 auto;margin-inline:auto;width:52px;height:46px;background:linear-gradient(rgb(139 131 255/.42),rgb(139 131 255/0));clip-path:polygon(27% 0,73% 0,100% 100%,0 100%)}
+.beam::before{content:'';position:absolute;inset:0 27% auto;height:3px;border-radius:0 0 3px 3px;background:#A59EFF}
+/* Most icons are narrower than their box, a few are wider. Each stands in the middle of it, in both directions. */
+.fen-icon{font-family:'Fen Icons';font-weight:400;font-style:normal;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;vertical-align:baseline;flex:none;user-select:none}
+[dir='rtl'] .fen-icon[data-flip]{transform:scaleX(-1)}
+/* An icon hints at what its button does: the plus turns, the bell rings, the plane sets off. */
+.fen-icon{transition:rotate .45s var(--spring),translate .3s var(--ease),scale .4s var(--spring)}
+@keyframes fen-bell{20%{rotate:14deg}40%{rotate:-11deg}60%{rotate:7deg}80%{rotate:-4deg}}
+.bell{animation:fen-bell .7s ease-in-out .3s;transform-origin:50% 10%}
+@media (hover:hover){
+  :is(a,button):not(:disabled):hover>:is([data-icon=add],[data-icon=close]){rotate:90deg}
+  :is(a,button):not(:disabled):hover>:is([data-icon=refresh],[data-icon=replay],[data-icon=undo]){rotate:-180deg}
+  :is(a,button):not(:disabled):hover>[data-icon=settings]{rotate:60deg}
+  :is(a,button):not(:disabled):hover>[data-icon=edit]{rotate:-12deg}
+  :is(a,button):not(:disabled):hover>:is([data-icon=search],[data-icon=camera],[data-icon=mic],[data-icon=bookmark],[data-icon=bookmarkFill],[data-icon=share]){scale:1.14}
+  :is(a,button):not(:disabled):hover>[data-icon=send]{translate:2px -1px}
+  [dir='rtl'] :is(a,button):not(:disabled):hover>[data-icon=send]{translate:-2px -1px}
+  :is(a,button):not(:disabled):hover>[data-icon=notification]{animation:fen-bell .7s ease-in-out;transform-origin:50% 10%}
+}
+/* Pictures sit a little deeper than their frame and move slower than the page. */
+@keyframes fen-drift{from{translate:0 -5%}to{translate:0 5%}}
+@supports (animation-timeline:view()){
+  .drift-box{view-timeline:--drift}
+  .drift{animation:fen-drift linear both;animation-timeline:--drift}
+}
+/* A switch leans into its next side while it is held. */
+.thumb{transition:translate .32s var(--spring),width .2s var(--ease),margin .2s var(--ease)}
+button:active:not(:disabled)>.thumb{width:30px}
+button:active:not(:disabled)>.thumb[data-state=checked]{margin-inline-start:-4px}
+
+@keyframes fen-shimmer{to{background-position:-200% 0}}
+.skeleton{background:linear-gradient(90deg,var(--sunken) 25%,var(--raised) 50%,var(--sunken) 75%);background-size:200% 100%;animation:fen-shimmer 1.4s linear infinite}
+/* Motion. One curve everywhere: things arrive quickly and settle softly. Fills are "backwards" so a finished
+   animation leaves nothing behind that would trap sticky or fixed children. */
+@keyframes fen-in{from{opacity:0;transform:translateY(8px)}}
+.enter{animation:fen-in .26s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fen-page{from{opacity:0;transform:translateY(10px)}}
+.page-in{animation:fen-page .34s cubic-bezier(.2,.8,.2,1) backwards}
+/* Lists: rows arrive one after another, once, when their data does. */
+.stagger>*{animation:fen-in .32s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,8)*32ms)}
+.stagger>:nth-child(1){--i:0}.stagger>:nth-child(2){--i:1}.stagger>:nth-child(3){--i:2}.stagger>:nth-child(4){--i:3}
+.stagger>:nth-child(5){--i:4}.stagger>:nth-child(6){--i:5}.stagger>:nth-child(7){--i:6}.stagger>:nth-child(8){--i:7}
+@keyframes fen-pop{0%{transform:scale(.4);opacity:0}65%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pop{animation:fen-pop .36s cubic-bezier(.2,.8,.2,1) backwards}
+/* Dialogs grow out of the middle on wide screens and rise from the bottom on phones. */
+@keyframes fen-sheet{from{transform:translateY(100%)}}
+@keyframes fen-dialog{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.sheet-in{animation:fen-sheet .32s cubic-bezier(.2,.8,.2,1) backwards}
+@media (min-width:40rem){.sheet-in{animation-name:fen-dialog;animation-duration:.24s}}
+.sheet-in[data-state=closed]{animation:fen-dialog .16s ease-in reverse forwards}
+.fade[data-state=closed]{animation:fen-fade .16s ease reverse forwards}
+@keyframes fen-drawer{from{transform:translateX(calc(var(--from,-1)*100%))}}
+[dir='rtl'] .drawer{--from:1}
+.drawer{animation:fen-drawer .3s cubic-bezier(.2,.8,.2,1) backwards}
+.drawer[data-state=closed]{animation:fen-drawer .2s ease-in reverse forwards}
+@keyframes fen-menu{from{opacity:0;transform:scale(.95) translateY(-6px)}}
+.menu-in{animation:fen-menu .16s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:var(--radix-dropdown-menu-content-transform-origin)}
+.menu-in[data-state=closed]{animation:fen-menu .12s ease-in reverse forwards}
+/* Lists that open from a button or a field. Their corners follow the rows inside them. */
+.list-box{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:17px;box-shadow:0 1px 2px rgb(var(--shadow)/.05),0 22px 48px -14px rgb(var(--shadow)/.26)}
+.dark :is(.list-box,.pick>option){--sunken:rgb(255 255 255/.07)}
+.dark .list-box{background:#1D2331;border-color:var(--line-strong);box-shadow:0 24px 48px -12px rgb(0 0 0/.7)}
+.caret-tile{transition:background-color .18s,color .18s}
+.pick:disabled+.caret-tile,button:disabled>.caret-tile{opacity:.5}
+@media (hover:hover){.pick:hover:where(:not(:disabled))+.caret-tile,button:hover:where(:not(:disabled))>.caret-tile{color:var(--text)}}
+/* The list of a select, drawn like the menus above. */
+@supports (appearance:base-select){
+  .pick,.pick::picker(select){appearance:base-select}
+  .pick::picker-icon{display:none}
+  /* A long choice ends before the arrow. */
+  .pick{align-items:center;overflow:clip;overflow-clip-margin:content-box}
+  .pick:has(>option[value='']:disabled:checked){color:var(--muted)}
+  .pick>option[value='']:disabled{display:none}
+  .pick:open{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 20%,transparent)}
+  .pick:open+.caret-tile{background:var(--accent-soft);color:var(--primary)}
+  .pick:open+.caret-tile>.fen-icon{rotate:180deg}
+  .pick::picker(select){
+    box-sizing:border-box;margin-block:6px;padding:6px;min-inline-size:anchor-size(self-inline);max-inline-size:min(94vw,30rem);
+    /* Half the screen at most, so it always fits above or below its field. */
+    max-block-size:min(22rem,50dvh - 44px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;position-try-order:normal;
+    background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:17px;box-shadow:0 1px 2px rgb(var(--shadow)/.05),0 22px 48px -14px rgb(var(--shadow)/.26);
+    opacity:0;translate:0 -6px;transition:opacity .13s,translate .2s var(--ease),display .13s allow-discrete,overlay .13s allow-discrete;
+  }
+  .pick:open::picker(select){opacity:1;translate:0 0}
+  @starting-style{.pick:open::picker(select){opacity:0;translate:0 -6px}}
+  .dark .pick::picker(select){background:#1D2331;border-color:var(--line-strong);box-shadow:0 24px 48px -12px rgb(0 0 0/.7)}
+  .still .pick::picker(select){transition:none}
+  .pick>option{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:11px;font-size:14.5px;font-weight:500;line-height:1.4;white-space:normal;outline:none;cursor:pointer;transition:background-color .1s}
+  .pick>option+option{margin-top:2px}
+  .pick>option:is(:hover,:focus-visible){background:var(--sunken)}
+  .pick>option:checked{background:var(--accent-soft);color:var(--primary);font-weight:600}
+  .pick>option:checked:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent-soft) 90%,var(--primary))}
+  .pick>option::checkmark{content:'\f8c1';order:1;margin-inline-start:auto;font:400 16px/1 'Fen Icons'}
+}
+/* The stages of a request: the line reaches a stage, then the stage lands. */
+@keyframes fen-draw{from{transform:scaleX(0)}}
+.draw{animation:fen-draw .42s cubic-bezier(.4,0,.2,1) backwards;transform-origin:left}
+[dir='rtl'] .draw{transform-origin:right}
+@keyframes fen-ping{0%{transform:scale(.7);opacity:.55}80%,100%{transform:scale(2.1);opacity:0}}
+.ping{position:relative}
+.ping::after{content:'';position:absolute;inset:0;border-radius:999px;background:currentColor;animation:fen-ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes fen-part{from{opacity:0;transform:translateX(calc(var(--from,1)*56px)) rotate(calc(var(--from,1)*7deg)) scale(.94)}}
+[dir='rtl'] .part-in{--from:-1}
+.part-in{animation:fen-part .8s cubic-bezier(.2,.8,.2,1) .08s backwards}
+@supports (animation-timeline:view()){.part-in.drift{animation:fen-part .8s cubic-bezier(.2,.8,.2,1) .08s backwards,fen-drift linear both;animation-timeline:auto,--drift}}
+.still .drift{animation:none!important}
+/* Signing in: each step comes from the side it leads to, line by line. */
+@keyframes fen-step{from{opacity:0;transform:translateX(calc(var(--from,1)*var(--side,1)*26px))}}
+[dir='rtl'] .step{--side:-1}
+.step>:first-child,.step-rows>*{animation:fen-step .46s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,6)*38ms)}
+.step>:first-child{--i:0}
+.step-rows>:nth-child(1){--i:1}.step-rows>:nth-child(2){--i:2}.step-rows>:nth-child(3){--i:3}.step-rows>:nth-child(4){--i:4}.step-rows>:nth-child(5){--i:5}
+@keyframes fen-settle{from{scale:1.09;opacity:0}}
+.settle{transform-origin:50% 70%;animation:fen-settle 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+.nudge{animation:fen-shake .35s!important}
+/* The picture side of a stage melts into the dark beside it, and a light passes over it once. */
+.stage-art{mask-image:linear-gradient(to top,transparent,#000 42%)}
+.stage-art::after{content:'';position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(90deg,transparent,rgb(210 222 255/.34),transparent);mix-blend-mode:overlay;opacity:0;animation:fen-gleam 1.7s cubic-bezier(.4,0,.3,1) .5s backwards}
+@keyframes fen-gleam{from{transform:translateX(-120%) skewX(-18deg);opacity:1}to{transform:translateX(420%) skewX(-18deg);opacity:1}}
+.stage-side{mask-image:linear-gradient(to right,transparent,#000 60%)}[dir='rtl'] .stage-side{mask-image:linear-gradient(to left,transparent,#000 60%)}
+@media (min-width:64rem){.stage-art{mask-image:linear-gradient(to right,transparent,#000 48%)}[dir='rtl'] .stage-art{mask-image:linear-gradient(to left,transparent,#000 48%)}}
+.turbo-side{mask-image:linear-gradient(to top,transparent,#000 45%)}
+@media (min-width:40rem){.turbo-side{mask-image:linear-gradient(to right,transparent,#000 55%)}[dir='rtl'] .turbo-side{mask-image:linear-gradient(to left,transparent,#000 55%)}}
+/* A section that opens in place. */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;opacity:0;transition:height .26s cubic-bezier(.2,.8,.2,1),opacity .2s,content-visibility .26s allow-discrete}
+  details[open]::details-content{height:auto;opacity:1}
+}
+.still details::details-content{transition:none!important}
+/* Arrows lean the way they lead. */
+.lead-arrow{transition:translate .2s cubic-bezier(.2,.8,.2,1)}
+:is(a,button):hover>.lead-arrow{translate:4px 0}
+[dir='rtl'] :is(a,button):hover>.lead-arrow{translate:-4px 0}
+/* The logo: the lens swings into place, then the store under it opens. Pointed at, it looks around and opens again. */
+@keyframes fen-seek{from{rotate:-24deg;scale:.8}55%{rotate:7deg;scale:1.03}}
+@keyframes fen-look{30%{translate:7px -5px;rotate:9deg}65%{translate:-6px 4px;rotate:-8deg}}
+@keyframes fen-awning{from{scale:1 0}60%{scale:1 1.14}}
+@keyframes fen-doors{from{scale:1 0}}
+.logo-lens{transform-origin:52px 52px;animation:fen-seek .9s cubic-bezier(.3,.7,.2,1) backwards}
+.logo-awning{transform-origin:52px 38px;animation:fen-awning .5s cubic-bezier(.2,.8,.2,1) .4s backwards}
+.logo-doors{transform-origin:52px 71px;animation:fen-doors .35s cubic-bezier(.2,.8,.2,1) .62s backwards}
+@media (hover:hover){:is(a,button):hover>.logo{& .logo-lens{animation:fen-look .8s ease-in-out}& .logo-awning{animation:fen-awning .5s cubic-bezier(.2,.8,.2,1) .55s backwards}& .logo-doors{animation:fen-doors .35s cubic-bezier(.2,.8,.2,1) .75s backwards}}}
+
+/* From page to page. Only the page itself is photographed (nothing else on the screen has a name), so the bar and the
+   menu stay live and can be pressed. Going deeper moves on, going back returns, and the menu's own pages rise. */
+:root{view-transition-name:none}
+/* React folds the layer down to nothing so that it never takes a press, so its cut is measured from the corner of the screen. */
+::view-transition{pointer-events:none;left:0;right:auto;clip-path:polygon(0 64px,100vw 64px,100vw 100vh,0 100vh)}
+:root[data-uncut]::view-transition{clip-path:none}
+@keyframes fen-leave{to{opacity:0;translate:calc(var(--to,0)*-34px) 0;scale:var(--shrink,.985)}}
+@keyframes fen-arrive{from{opacity:0;translate:calc(var(--to,0)*46px) var(--rise,22px)}}
+:root[data-way=on]{--to:1;--rise:0px;--shrink:1}
+:root[data-way=on][dir=rtl]{--to:-1}
+::view-transition-group(.page){animation:none}
+::view-transition-image-pair(.page){isolation:auto}
+::view-transition-old(.page){animation:fen-leave .17s ease-in both;mix-blend-mode:normal}
+::view-transition-new(.page){animation:fen-arrive .42s cubic-bezier(.2,.8,.2,1) .09s both;mix-blend-mode:normal}
+/* The photo of a part grows from its card into its page. */
+::view-transition-group(.grow){animation-duration:.46s;animation-timing-function:cubic-bezier(.3,.8,.2,1);z-index:2}
+::view-transition-image-pair(.grow){border-radius:var(--r-card);overflow:clip}
+::view-transition-old(.grow),::view-transition-new(.grow){height:100%;width:100%;object-fit:cover;animation-duration:.3s}
+.still::view-transition-group(*),.still::view-transition-old(*),.still::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}
+@media (max-width:63.99rem){.tabs{view-transition-name:tabs}::view-transition-group(tabs){animation:none;z-index:5}::view-transition-old(tabs){display:none}::view-transition-new(tabs){animation:none}}
+/* Browsers that cannot do this let the page rise by itself. */
+.tick{opacity:0;scale:.6;transition:opacity .18s,scale .32s cubic-bezier(.3,1.6,.5,1)}.tick[data-on=true]{opacity:1;scale:1}
+.tick path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s .08s ease-out}.tick[data-on=true] path{stroke-dashoffset:0}
+@keyframes fen-sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.code-checking>span::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--color-primary) 26%,transparent) 50%,transparent 80%);transform:translateX(-130%);animation:fen-sweep 1.1s calc(var(--i,0)*90ms) ease-in-out infinite}
+@keyframes fen-land{from{opacity:0;transform:translateY(14px) scale(.86)}60%{opacity:1;transform:translateY(-3px) scale(1.03)}}
+@keyframes fen-no{from{opacity:0;transform:translateY(-14px)}30%{opacity:1;transform:none}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}88%{transform:translateX(2px)}}
+@keyframes fen-disc{from{transform:scale(0)}65%{transform:scale(1.14)}}
+@keyframes fen-line{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+@keyframes fen-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(2)}}
+@keyframes fen-words{from{opacity:0;transform:translateX(calc(var(--step,1)*-10px))}}
+.verdict-right{animation:fen-land .5s .22s cubic-bezier(.2,.8,.2,1) backwards;--w:.22s}
+.verdict-wrong{animation:fen-no .62s ease-out backwards;--w:0s}
+[dir=rtl] .verdict-text{--step:-1}
+.verdict-text{animation:fen-words .34s calc(var(--w) + .2s) ease-out backwards}
+.mark :is(.mark-disc,.mark-ring){transform-origin:center;transform-box:fill-box}
+.mark-disc{animation:fen-disc .42s calc(var(--w,0s) + .08s) cubic-bezier(.2,.8,.2,1) backwards}
+.mark-line{stroke-dasharray:1;animation:fen-line .28s calc(var(--w,0s) + .32s + var(--d,0s)) ease-out backwards}
+.mark-ring{opacity:0;animation:fen-ring .75s calc(var(--w,0s) + .38s) ease-out}
+@keyframes fen-hop{40%{translate:0 -7px}}
+.code-passed{animation:fen-hop .42s calc(var(--i)*55ms) cubic-bezier(.3,.8,.3,1) both;transition-delay:calc(var(--i)*55ms)}
+/* The digits are drawn in the boxes; the real field over them only takes them. */
+.code-field{background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;outline:none!important;font-size:22px;forced-color-adjust:none}
+.code-field::selection{background:transparent}
+.code-field:autofill{-webkit-text-fill-color:transparent;transition:background-color 99999s}
+@keyframes fen-caret{50%{opacity:0}}.caret{animation:fen-caret 1.05s steps(1) infinite}
+@supports (view-transition-class:page){.page-in{animation:none}}
+
+/* The way a page moves under the reader. */
+@supports (animation-timeline:view()){
+  /* A big photograph stays behind for a moment while its frame leaves the screen. */
+  @keyframes fen-behind{to{translate:0 16%}}
+  .scene,.shot-edge{view-timeline:--scene;view-timeline-inset:64px 0px}
+  :is(.scene,.shot-edge) .stage-art .settle{animation:fen-settle 1.5s cubic-bezier(.2,.8,.2,1) backwards,fen-behind linear both;animation-timeline:auto,--scene;animation-range:normal,exit 0% exit 100%}
+  /* The closing sentence lights up word by word. It can be read before that too. */
+  @keyframes fen-word{from{opacity:.5;translate:0 .22em}}
+  .say{view-timeline:--say}
+  .say>span{display:inline-block;animation:fen-word linear both;animation-timeline:--say;animation-range:entry calc(10% + var(--i)*6%) entry calc(60% + var(--i)*6%)}
+  /* How far down a long page somebody is. */
+  @keyframes fen-read{from{transform:scaleX(0)}}
+  .read{animation:fen-read linear both;animation-timeline:scroll(root)}
+}
+.read{transform-origin:left}[dir='rtl'] .read{transform-origin:right}
+.still :is(.read,.say>span,.stage-art .settle){animation:none!important}
+@keyframes fen-fade{from{opacity:0}}
+.fade{animation:fen-fade .18s ease both}
+.still *,.still *::before,.still *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+.map-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:48px;height:40px;padding:0 12px;border-radius:999px;background:var(--accent-fill);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 6px 16px rgb(20 16 60/.35)}
+.leaflet-container{font:inherit;background:var(--sunken);z-index:0}
+.dark .leaflet-tile-pane{filter:brightness(.72) contrast(1.1)}
+.leaflet-container a{color:var(--primary)}
+@keyframes fen-shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>كود الدخول بتاعك</title></head>
+<body style="margin:0;padding:0;background:#f1f2f6;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">اكتب الكود ده في الصفحة اللي طلبته منها عشان تدخل على حسابك. Enter this code on the page where you asked for it.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f1f2f6"><tr><td align="center" style="padding:32px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:22px;overflow:hidden">
+    <tr><td bgcolor="#0c111f" background="https://mawgoodfen-app.pages.dev/mail/turbo.jpg" height="190" valign="top" style="height:190px;padding:26px 28px;background:#0c111f url('https://mawgoodfen-app.pages.dev/mail/turbo.jpg') left center/cover no-repeat;border-radius:22px 22px 0 0">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td width="44" height="44" bgcolor="#6d28d9" style="border-radius:11px"><img src="https://mawgoodfen-app.pages.dev/mail/logo.png" width="44" height="44" alt="" style="display:block;border:0;border-radius:11px"></td>
+        <td style="padding-right:12px;color:#ffffff;font-size:18px;font-weight:700;line-height:1.35">موجود فين؟<br><span dir="ltr" lang="en" style="color:#c3c8d8;font-size:13px;font-weight:400">Mawgood Fen</span></td>
+      </tr></table>
+    </td></tr>
+    <tr><td align="center" style="padding:34px 28px 30px">
+      <h1 style="margin:0;color:#14172a;font-size:27px;line-height:1.4;font-weight:700">كود الدخول بتاعك</h1>
+      <p dir="ltr" lang="en" style="margin:0;color:#5b6072;font-size:14px;line-height:1.6;font-size:15px">Your sign-in code</p>
+      <p style="margin:16px auto 0;max-width:400px;color:#14172a;font-size:16px;line-height:1.75">اكتب الكود ده في الصفحة اللي طلبته منها عشان تدخل على حسابك.</p>
+      <p dir="ltr" lang="en" style="margin:0;color:#5b6072;font-size:14px;line-height:1.6;max-width:400px;margin:4px auto 0">Enter this code on the page where you asked for it.</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0"><tr><td align="center" style="padding:26px 8px 22px;background:#f6f6fb;border:1px solid #e7e8ee;border-radius:16px">
+        <div dir="ltr" style="color:#14172a;font:700 34px/1.2 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:5px;padding-left:5px;white-space:nowrap">{{ .Token }}</div>
+        <p style="margin:14px 0 0;color:#5b6072;font-size:13px;line-height:1.6">الكود بيشتغل مرة واحدة بس<br><span dir="ltr" lang="en">It works once</span></p>
+      </td></tr></table>{{ if ne .Email "mwgodfen@gmail.com" }}<p style="margin:18px 0 0;font-size:14px;line-height:1.7">{{ if eq .RedirectTo "https://mawgoodfen-app.pages.dev/account/callback" }}<a href="https://mawgoodfen-app.pages.dev/account/callback?token_hash={{ .TokenHash }}&amp;type=email" style="color:#4f3fe0;font-weight:700">{{ else }}<a href="{{ .ConfirmationURL }}" style="color:#4f3fe0;font-weight:700">{{ end }}أو ادخل من اللينك ده<br><span dir="ltr" lang="en" style="font-size:13px;font-weight:400">Or sign in with this link</span></a></p>{{ end }}
+    </td></tr>
+    <tr><td align="right" style="padding:22px 28px 26px;border-top:1px solid #e7e8ee">
+      <p style="margin:0 0 4px;color:#14172a;font-size:14px;line-height:1.7;font-weight:700">الكود ده ليك لوحدك. فريق موجود فين؟ عمره ما هيطلبه منك.</p>
+      <p dir="ltr" lang="en" style="margin:0;color:#5b6072;font-size:14px;line-height:1.6;text-align:right;font-size:13px;margin-bottom:12px">This code is only for you. Our team will never ask for it.</p>
+      <p style="margin:0;color:#5b6072;font-size:14px;line-height:1.7">لو مش انت اللي طلبت الكود، تجاهل الرسالة. محدش هيقدر يدخل من غيره.</p>
+      <p dir="ltr" lang="en" style="margin:0;color:#5b6072;font-size:14px;line-height:1.6;text-align:right;font-size:13px">If you did not ask for this code, ignore this email. Nobody can sign in without it.</p>
+    </td></tr>
+  </table>
+  <p style="margin:20px 0 0;color:#6b7083;font-size:12.5px;line-height:1.9">موجود فين؟ لقطع غيار العربيات، القاهرة، مصر<br>
+    <a href="https://mawgoodfen-app.pages.dev/home" style="color:#4a4f63">الموقع</a> &nbsp;&nbsp; <a href="https://mawgoodfen-app.pages.dev/settings/help" style="color:#4a4f63">المساعدة</a> &nbsp;&nbsp; <a href="https://mawgoodfen-app.pages.dev/privacy" style="color:#4a4f63">الخصوصية</a></p>
+</td></tr></table>
+</body></html>

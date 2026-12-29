@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.next-test/
+.local/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+cloudflare/stage-*/
+cloudflare/output/
+.wrangler/
+# The advertising films are a project of their own.
+/advertising-production/
+# Internal notes, kept on the computer only.
+/docs/

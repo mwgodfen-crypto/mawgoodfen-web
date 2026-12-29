@@ -1,0 +1,7 @@
+{
+  "magic-link": "Mawgood Fen | Your sign-in code",
+  "confirm-signup": "Confirm your email address",
+  "change-email": "Confirm your new email address",
+  "reauthentication": "{{ .Token }} is your verification code",
+  "reset-password": "Reset your password"
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رمز الدخول • Mawgood Fen</title></head>
+<body style="margin:0;background:#f4f3f8;color:#191c25;font:16px/1.7 Tahoma,Arial,sans-serif">
+  <div style="display:none;max-height:0;overflow:hidden">رمز الدخول الخاص بك في هذه الرسالة. Your sign-in code is inside.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border:1px solid #e2e0ec;border-radius:20px;overflow:hidden">
+      <tr><td style="padding:19px 24px;background:#4a3af0;color:#fff;font-size:20px;font-weight:bold" align="center">موجود فين؟ &nbsp; · &nbsp; <span dir="ltr">Mawgood Fen</span></td></tr>
+      <tr><td align="center" style="padding:25px 18px">
+        <h1 style="font-size:23px;margin:0 0 8px">كود تسجيل الدخول</h1>
+        <p style="margin:0 0 18px">اكتب الكود ده في نفس الصفحة اللي طلبته منها.</p>
+        <div dir="ltr" style="font:bold 25px/1.6 Consolas,monospace;letter-spacing:3px;color:#3925c3;border-radius:12px;background:#f2efff;padding:14px 4px">{{ .Token }}</div>
+        <p dir="ltr" lang="en" style="margin:16px 0 0">Enter this one-time code on the page where you requested it.</p>
+        {{ if ne .Email "mwgodfen@gmail.com" }}
+        <p style="margin:20px 0 0"><a style="color:#4a3af0;font-weight:bold" href="{{ .ConfirmationURL }}">تسجيل الدخول بالرابط · Sign in by link</a></p>
+        {{ end }}
+      </td></tr>
+      <tr><td style="border-top:1px solid #eceaf1;color:#525462;padding:16px 22px;font-size:14px" align="center">
+        ما تشاركش الكود مع أي حد، حتى فريق الدعم. لو ما طلبتوش، تجاهل الرسالة.
+        <div dir="ltr" lang="en" style="margin-top:6px">Never share this code, even with support. If you didn’t request it, ignore this email.</div>
+      </td></tr>
+    </table>
+  </td></tr></table>
+</body></html>
